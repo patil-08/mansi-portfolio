@@ -256,10 +256,10 @@ function showToast(msg, type = 'success', dur = 3500) {
   const username = 'patil-08';
 
   try {
-    let res = await fetch(`/api/github-contributions?username=${encodeURIComponent(username)}`);
+    let res = await fetch(`/api/github-contributions?username=${encodeURIComponent(username)}`, { cache: 'no-store' });
     if (!res.ok) {
       // Direct API fallback if local serverless endpoint is not available
-      res = await fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`);
+      res = await fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`, { cache: 'no-store' });
     }
     if (!res.ok) throw new Error(`Status ${res.status}`);
 
